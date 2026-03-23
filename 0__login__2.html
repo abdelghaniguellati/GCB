@@ -1,0 +1,172 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Login Moderne</title>
+
+  <style>
+    /* Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      /*background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);*/
+      background-image: url(UMN.webp) ;
+      background-repeat: no-repeat;
+      background-size: cover;
+    
+    }
+
+    /* Glass container */
+    .login-box {
+      width: 620px;
+      height: 780px;
+      backdrop-filter: blur(15px);
+      background: linear-gradient(90deg, #1E1612, #ECA830);
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.37);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    /* Logo */
+    .logo {
+      height: 220px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 28px;
+      font-weight: bold;
+      letter-spacing: 2px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .logo img {
+      max-width: 180px;
+      height: auto;
+    }
+
+    /* Form */
+    .formulaire {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 40px;
+    }
+
+    form {
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+
+    /* Inputs */
+    input {
+      padding: 14px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      font-size: 15px;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      backdrop-filter: blur(5px);
+    }
+
+    input::placeholder {
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    input:focus {
+      border: 1px solid rgba(255, 255, 255, 0.4);
+    }
+
+    /* Bottom */
+    .bottom {
+      height: 160px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Button */
+    button {
+      width: 140px;
+      height: 55px;
+      border: none;
+      border-radius: 12px;
+      background-color:#E05422;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 4px 15px #000000;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.959);
+    }
+
+    button:active {
+      transform: scale(0.97);
+    }
+
+    /* Responsive */
+    @media (max-width: 700px) {
+      .login-box {
+        width: 90%;
+        height: auto;
+      }
+
+      .logo {
+        height: 150px;
+        font-size: 22px;
+      }
+
+      .bottom {
+        height: 120px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="login-box">
+
+    <div class="logo">
+      <img src="LOGO.jpg" alt="">
+    </div>
+    <br><br><h3 style="text-align: center;">UMN</h3>
+    <div class="formulaire">
+        
+        <form>
+        <input type="text" placeholder="Nom d'utilisateur" required>
+        <input type="password" placeholder="Mot de passe" required>
+      </form>
+    </div>
+
+    <div class="bottom">
+      <button>Connexion</button>
+    </div>
+
+  </div>
+
+</body>
+</html>
+

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title></title>
+<style>
+canvas{
+    border:1px solid #000;
+    cursor: crosshair;
+}    
+</style>
+</head>
+<body>
+
+<h1 style="text-align: center;">Controler AVIS DE TRANSFERT DU MATERIEL ORGANE__ATM</h1>    
+
+<!------------------------------------------------------------------------------------------------>
+<!------------------------------------------------------------------------------------------------>
+<!------------------------------------------------------------------------------------------------>
+<!------------------------------------------------------------------------------------------------>
+<!------------------------------------------------------------------------------------------------>
+<!------------------------------------------------------------------------------------------------>
+<form method="post" action="1__ATM__6__EMPLOY__2__Conducteur.html" onsubmit="return saveSignature()" style="text-align: center;">
+<!--<form method="post" action="save.php" action="1__ATM__6__EMPLOY__2__Conducteur.html" onsubmit="return saveSignature()" style="text-align: center;">-->
+<h3>Conducteur :</h3>
+
+<label>Nom : </label><br><input type="text" name="nom" required>
+<br><br>
+
+<p>Signature :</p>
+
+<canvas id="signature-pad" width="400" height="200"></canvas>
+<br>
+
+<button type="button" onclick="clearSignature()">Effacer</button>
+
+<input type="hidden" name="signature" id="signature">
+
+<br><br>
+<button type="submit">Envoyer</button>
+
+</form>
+
+<script>
+
+const canvas = document.getElementById("signature-pad");
+const ctx = canvas.getContext("2d");
+
+let drawing = false;
+
+ctx.lineWidth = 2;
+ctx.lineCap = "round";
+ctx.strokeStyle = "#000";
+
+/* Position de la souris ou du doigt */
+function getPosition(e){
+
+    const rect = canvas.getBoundingClientRect();
+
+    if(e.touches){
+        return {
+            x: e.touches[0].clientX - rect.left,
+            y: e.touches[0].clientY - rect.top
+        }
+    }
+
+    return {
+        x: e.clientX - rect.left,
+        y: e.clientY - rect.top
+    }
+}
+
+/* Start */
+function startDrawing(e){
+    drawing = true;
+
+    const pos = getPosition(e);
+    ctx.beginPath();
+    ctx.moveTo(pos.x,pos.y);
+}
+
+/* Draw */
+function draw(e){
+
+    if(!drawing) return;
+
+    e.preventDefault();
+
+    const pos = getPosition(e);
+
+    ctx.lineTo(pos.x,pos.y);
+    ctx.stroke();
+}
+
+/* Stop */
+function stopDrawing(){
+    drawing = false;
+}
+
+/* Clear */
+function clearSignature(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+}
+
+/* Save */
+function saveSignature(){
+
+    const dataURL = canvas.toDataURL("image/png");
+
+    if(dataURL.length < 1000){
+        alert("Veuillez signer avant d'envoyer.");
+        return false;
+    }
+
+    document.getElementById("signature").value = dataURL;
+
+    return true;
+}
+
+/* Events souris */
+canvas.addEventListener("mousedown", startDrawing);
+canvas.addEventListener("mousemove", draw);
+canvas.addEventListener("mouseup", stopDrawing);
+canvas.addEventListener("mouseleave", stopDrawing);
+
+/* Events tactile */
+canvas.addEventListener("touchstart", startDrawing);
+canvas.addEventListener("touchmove", draw);
+canvas.addEventListener("touchend", stopDrawing);
+
+</script>
+<!------------------------------------------------------------------------------------------------>
+<!------------------------------------------------------------------------------------------------>
+<!------------------------------------------------------------------------------------------------>
+<!------------------------------------------------------------------------------------------------>
+<!------------------------------------------------------------------------------------------------>
+<!------------------------------------------------------------------------------------------------>
+
+</body>
+</html>
